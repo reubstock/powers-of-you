@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Powers of You</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="After Charles, Ray, and Eames Demetrios. Zoom out from yourself, in space and in time, twenty-six powers of ten in each direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06060a;
+  --bg-deep: #02020a;
+  --fg: #ece9df;
+  --muted: #6b6659;
+  --dim: #2a2722;
+  --rule: #4a463e;
+  --accent: #ff5436;
+  --space: #88baff;
+  --time: #ffb878;
+  --you: #fff4d6;
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, ui-serif, serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.7,.05,.15,.95);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: radial-gradient(ellipse at 50% 110%, #14101e 0%, #06060a 55%, #02020a 100%);
+  color: var(--fg);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+body { overflow-x: hidden; }
+html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari: mandatory snap can feel jerky on touch — use proximity */
+  html.live { scroll-snap-type: y proximity; }
+}
+
+/* faint background stars */
+.stars {
+  position: fixed; inset: 0; pointer-events: none; opacity: .55; z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 13% 22%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 41% 8%, #cad, transparent 60%),
+    radial-gradient(1px 1px at 92% 64%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 7% 71%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 55% 33%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 24% 47%, #aae, transparent 60%),
+    radial-gradient(1px 1px at 88% 88%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 62% 81%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 33% 92%, #fdb, transparent 60%),
+    radial-gradient(1px 1px at 71% 54%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 17% 16%, #fff, transparent 60%);
+}
+
+/* ============== HERO ============== */
+#hero {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 5vh 6vw; gap: 2.2vh;
+  transition: opacity .9s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#hero.gone { opacity: 0; pointer-events: none; }
+
+#hero h1 {
+  font-weight: 300; line-height: 1.04;
+  font-size: clamp(2.6rem, 6.8vw, 5rem);
+  letter-spacing: -0.015em;
+}
+#hero h1 em { font-style: italic; color: #b4c3e6; font-weight: 400; }
+
+#hero p.tagline {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 52ch; line-height: 1.55;
+  font-family: var(--sans); font-weight: 300;
+}
+#hero .credit {
+  color: #3a3630;
+  font-family: var(--sans); font-weight: 300;
+  font-size: .82rem; letter-spacing: .03em;
+  font-style: normal;
+}
+
+#enter-form {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2.4vh;
+  margin-top: 2vh;
+}
+.row-input {
+  display: flex; gap: 1.2ch; align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 6px 8px;
+  transition: border-color .2s ease;
+}
+.row-input:focus-within { border-color: var(--fg); }
+.row-input label {
+  color: var(--muted); font-size: 1rem;
+  font-family: var(--sans); font-weight: 300;
+}
+.row-input input[type=number] {
+  background: transparent; border: 0; color: var(--fg);
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 400;
+  width: 7ch; outline: none; text-align: center;
+}
+.row-input input::placeholder { color: #3a3630; }
+.row-input input::-webkit-outer-spin-button,
+.row-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+#photo-button {
+  background: transparent; color: var(--fg);
+  border: 1px solid var(--rule); padding: .55rem 1.3rem;
+  font-family: var(--sans); font-size: .9rem; font-weight: 400;
+  cursor: pointer; letter-spacing: .04em; border-radius: 2px;
+  transition: all .18s ease;
+  display: flex; align-items: center; gap: .8ch;
+}
+#photo-button:hover { border-color: var(--fg); }
+#photo-preview {
+  width: 56px; height: 56px; border-radius: 50%;
+  object-fit: cover; display: none;
+  border: 1px solid var(--rule);
+}
+#photo-preview.shown { display: block; }
+#photo-input { display: none; }
+
+#begin {
+  background: transparent; color: var(--fg);
+  border: 1px solid var(--rule); padding: .7rem 1.8rem;
+  font-family: var(--sans); font-size: .95rem; font-weight: 400;
+  cursor: pointer; letter-spacing: .06em; border-radius: 2px;
+  margin-top: 1.4vh;
+  transition: all .2s ease;
+}
+#begin:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#begin:disabled { opacity: .4; cursor: not-allowed; }
+#begin:disabled:hover { background: transparent; color: var(--fg); }
+
+#hero .hint {
+  color: #3a3630; font-family: var(--sans); font-weight: 300;
+  font-size: .78rem; letter-spacing: .04em; margin-top: .8vh;
+}
+
+/* ============== EXPERIENCE ============== */
+#experience { display: none; position: relative; z-index: 1; }
+#experience.live { display: block; }
+
+.row {
+  display: flex; height: 100vh; height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  border-bottom: 1px solid #15131c;
+}
+
+.col {
+  flex: 1 1 50%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; padding: 4vh 3.5vw;
+  overflow: hidden;
+}
+.col.space { border-right: 1px solid #15131c; }
+
+.tag {
+  position: absolute; top: 3vh; left: 3.5vw;
+  font-family: var(--sans); font-size: .72rem;
+  font-weight: 400; letter-spacing: .22em;
+  color: var(--muted); text-transform: uppercase;
+}
+.col.space .tag { color: #4a5e80; }
+.col.time .tag { color: #806350; }
+
+.power {
+  position: absolute; top: 3vh; right: 3.5vw;
+  font-family: var(--sans); font-size: .72rem;
+  font-weight: 300; letter-spacing: .14em;
+  color: #2e2a25;
+}
+.power b { font-weight: 500; color: #4a463e; }
+
+.visual {
+  width: 100%; flex: 1 1 auto;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; min-height: 0;
+}
+.visual canvas { width: 100%; height: 100%; display: block; }
+.visual .selfie-hero {
+  width: min(80%, 360px); aspect-ratio: 1;
+  border-radius: 50%; object-fit: cover;
+  border: 1px solid #2e2a25;
+  filter: contrast(.95) saturate(.9) brightness(.95);
+}
+
+.scale {
+  font-family: var(--serif); font-style: italic;
+  font-weight: 300; font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  letter-spacing: -.01em; line-height: 1.1;
+  margin-top: 2vh; text-align: center;
+  color: #d4cfb8;
+}
+.col.space .scale b { color: var(--space); font-weight: 400; font-style: normal; }
+.col.time .scale b { color: var(--time); font-weight: 400; font-style: normal; }
+
+.caption {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(.95rem, 1.2vw, 1.15rem);
+  line-height: 1.55; max-width: 38ch; text-align: center;
+  color: var(--muted); margin-top: 1.4vh;
+  font-style: italic;
+}
+.caption em.you { color: var(--you); font-style: normal; font-weight: 400; }
+.caption em.warm { color: var(--time); font-style: normal; font-weight: 400; }
+.caption em.cool { color: var(--space); font-style: normal; font-weight: 400; }
+
+/* row 0 layout: selfie hero left, single beat right */
+.row[data-pow="0"] .visual { padding: 2vh 0; }
+
+/* time beyond universe age — dim out */
+.col.time.beyond .visual { opacity: .15; }
+.col.time.beyond .scale { color: #3a3630; }
+.col.time.beyond .scale b { color: #5a4a3a; }
+.col.time.beyond .caption { color: #3a3630; }
+.col.time.beyond .tag { color: #2a221a; }
+
+/* progress bar */
+#progress {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: 3vh; z-index: 50;
+  display: flex; gap: 4px; pointer-events: none;
+  opacity: 0; transition: opacity .5s ease;
+}
+#progress.shown { opacity: 1; }
+#progress .tick {
+  width: 2px; height: 8px; background: #2a2722;
+  transition: all .25s ease;
+}
+#progress .tick.active { background: var(--fg); height: 14px; }
+#progress .tick.past { background: #4a463e; }
+
+/* row counter (top corner of viewport) */
+#counter {
+  position: fixed; top: 3vh; left: 50%;
+  transform: translateX(-50%);
+  z-index: 40; pointer-events: none;
+  font-family: var(--sans); font-size: .72rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: #4a463e; opacity: 0;
+  transition: opacity .5s ease;
+}
+#counter.shown { opacity: 1; }
+#counter b { color: var(--fg); font-weight: 400; }
+
+/* outro row */
+.outro {
+  height: 100vh; height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  scroll-snap-align: start; padding: 0 6vw; text-align: center;
+  gap: 2.4vh; position: relative;
+}
+.outro .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--you);
+  box-shadow: 0 0 24px 4px rgba(255,244,214,.18);
+}
+.outro h2 {
+  font-weight: 300; font-style: italic;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.3; max-width: 32ch;
+  color: var(--fg);
+}
+.outro p {
+  font-family: var(--sans); font-weight: 300;
+  font-size: .9rem; color: var(--muted);
+  max-width: 44ch; line-height: 1.6;
+}
+.outro button {
+  margin-top: 1.6vh;
+  background: transparent; color: var(--fg);
+  border: 1px solid var(--rule); padding: .55rem 1.4rem;
+  font-family: var(--sans); font-size: .85rem;
+  letter-spacing: .06em; border-radius: 2px;
+  cursor: pointer; transition: all .2s ease;
+}
+.outro button:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+@media (max-width: 760px) {
+  /* hero shrinks */
+  #hero { gap: 1.6vh; padding: 4vh 5vw; }
+  #hero h1 { font-size: clamp(2rem, 9vw, 3.4rem); }
+  #hero p.tagline { font-size: .9rem; max-width: 32ch; line-height: 1.5; }
+  .row-input input[type=number] { font-size: 1.3rem; width: 6ch; }
+  .row-input label { font-size: .9rem; }
+  #photo-button { padding: .5rem 1rem; font-size: .82rem; }
+  #photo-preview { width: 44px; height: 44px; }
+  #begin { padding: .65rem 1.6rem; font-size: .88rem; }
+  #hero .hint { font-size: .72rem; }
+
+  /* rows stack: space on top, time below — each gets half the viewport */
+  .row { flex-direction: column; }
+  .col {
+    flex: 0 0 50%;
+    width: 100%; height: 50%;
+    padding: 2.2vh 5vw;
+  }
+  .col.space { border-right: 0; border-bottom: 1px solid #1c1924; }
+
+  .tag { font-size: .58rem; top: 1.4vh; left: 5vw; letter-spacing: .2em; }
+  .power { font-size: .58rem; top: 1.4vh; right: 5vw; letter-spacing: .1em; }
+
+  .visual { padding-top: 2.2vh; }
+  .visual .selfie-hero { width: min(70%, 200px); }
+
+  .scale {
+    font-size: clamp(1rem, 4.4vw, 1.3rem);
+    margin-top: .8vh;
+    line-height: 1.15;
+  }
+  .caption {
+    font-size: .82rem;
+    line-height: 1.45;
+    max-width: min(36ch, 92vw);
+    margin-top: .8vh;
+  }
+
+  /* progress bar gets compact */
+  #progress { bottom: 1.6vh; gap: 2px; }
+  #progress .tick { width: 1px; height: 6px; }
+  #progress .tick.active { height: 10px; }
+  #counter { top: 1.6vh; font-size: .6rem; letter-spacing: .14em; }
+
+  /* outro */
+  .outro h2 { font-size: clamp(1.3rem, 5.4vw, 1.8rem); max-width: 24ch; }
+  .outro p { font-size: .78rem; }
+}
+
+@media (max-width: 420px) {
+  #hero h1 { font-size: 2.2rem; }
+  #hero p.tagline { font-size: .82rem; max-width: 28ch; }
+  .col { padding: 1.8vh 4vw; }
+  .tag, .power { font-size: .54rem; }
+  .scale { font-size: 1rem; }
+  .caption { font-size: .76rem; max-width: 92vw; line-height: 1.4; }
+  /* drop the long captions a touch on tiny screens */
+  .caption br { display: none; }
+}
+
+/* landscape phone — keep side-by-side but shrink everything */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .row { flex-direction: row; }
+  .col { flex: 1 1 50%; height: 100%; padding: 2vh 3vw; }
+  .col.space { border-right: 1px solid #1c1924; border-bottom: 0; }
+  .scale { font-size: 1rem; margin-top: .6vh; }
+  .caption { font-size: .76rem; line-height: 1.35; max-width: 38ch; margin-top: .6vh; }
+  .tag, .power { font-size: .56rem; top: 1.2vh; }
+  #hero h1 { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<!-- ============== HERO ============== -->
+<section id="hero">
+  <h1>Powers of <em>You</em></h1>
+  <p class="tagline">
+    After Charles Eames, Ray Eames, and Eames Demetrios.<br>
+    Zoom out from yourself, in space and in time, twenty-six powers of ten in each direction.
+  </p>
+
+  <form id="enter-form" autocomplete="off">
+    <div class="row-input">
+      <label for="birth-year">You were born in</label>
+      <input type="number" id="birth-year" placeholder="1990" min="1900" max="2026" required>
+    </div>
+
+    <button type="button" id="photo-button">
+      <span id="photo-button-label">Add your face</span>
+      <img id="photo-preview" alt="">
+    </button>
+    <input type="file" id="photo-input" accept="image/*">
+
+    <button type="submit" id="begin" disabled>Begin</button>
+  </form>
+
+  <p class="hint">Your photo never leaves this browser.</p>
+</section>
+
+<!-- ============== EXPERIENCE ============== -->
+<main id="experience" aria-hidden="true"></main>
+
+<div id="counter"><b id="counter-num">0</b> / 27</div>
+<div id="progress"></div>
+
+<script>
+// ============================================================
+// POWERS OF YOU
+// after Charles Eames, Ray Eames, and Eames Demetrios.
+// A two-column zoom-out: space on the left, time on the right.
+// ============================================================
+
+const SEC_PER_YEAR = 31557600; // Julian year
+const UNIVERSE_AGE_YEARS = 13.8e9;
+const UNIVERSE_AGE_SEC = UNIVERSE_AGE_YEARS * SEC_PER_YEAR; // ~4.35e17
+
+// Row content: each row is one power of ten in space (m) and time (s).
+const ROWS = [
+  { // 10^0
+    pow: 0,
+    space: { label: '1 meter',           caption: '<em class="you">You.</em> Skin and silence. The width of an arm thrown across a sleeping body.' },
+    time:  { label: 'one second',        caption: '<em class="warm">This.</em> A heartbeat. The width of <em class="you">now</em>.' }
+  },
+  { // 10^1
+    pow: 1,
+    space: { label: '10 meters',         caption: 'Your room. The first edges of you. Every conversation you remember began somewhere in here.' },
+    time:  { label: '10 seconds',        caption: 'Long enough for a thought to fall. Long enough to look up and see someone watching.' }
+  },
+  { // 10^2
+    pow: 2,
+    space: { label: '100 meters',        caption: 'Your block. A hundred lives within shouting distance. Most of them you will never know.' },
+    time:  { label: '100 seconds',       caption: 'Almost two minutes. Long enough to forget what you came in here for.' }
+  },
+  { // 10^3
+    pow: 3,
+    space: { label: '1 kilometer',       caption: 'Walking distance. The shape of an afternoon. Where most lives end up staying.' },
+    time:  { label: '1,000 seconds',     caption: 'Seventeen minutes. Long enough to argue. Long enough to forgive.' }
+  },
+  { // 10^4
+    pow: 4,
+    space: { label: '10 kilometers',     caption: 'Your city. You will know less than a thousandth of it. You will love three or four of its corners.' },
+    time:  { label: '10,000 seconds',    caption: 'Three hours. A film. A long bath. A wedding.' }
+  },
+  { // 10^5
+    pow: 5,
+    space: { label: '100 kilometers',    caption: 'A region. Where the light goes when you say <em class="you">home</em>.' },
+    time:  { label: '100,000 seconds',   caption: 'About a day. By tomorrow this will already be a story.' }
+  },
+  { // 10^6
+    pow: 6,
+    space: { label: '1,000 kilometers',  caption: 'A country. The first stories you were told happened somewhere in here.' },
+    time:  { label: '1 million seconds', caption: 'Eleven days. Long enough to fall in love. Long enough to fall out.' }
+  },
+  { // 10^7 — Earth
+    pow: 7,
+    space: { label: 'Earth',             caption: 'The whole planet. From here <em class="you">you</em> are too small to find. It has never noticed you. It does not have to.' },
+    time:  { label: '10 million seconds', caption: 'Four months. One season. You have a finite, countable number of these left.' }
+  },
+  { // 10^8 — to the Moon
+    pow: 8,
+    space: { label: 'out to the Moon',   caption: 'Three hundred and eighty thousand kilometers. We have only ever sent twelve people this far.' },
+    time:  { label: '100 million seconds', caption: 'Three years. The length of a great love. Of a war. Of a child becoming a person who can lie to you.' }
+  },
+  { // 10^9 — Sun side
+    pow: 9,
+    space: { label: 'Sun-side',          caption: 'A million kilometers. The first turn outward.' },
+    time:  { label: 'a generation',      caption: '≈32 years. <em class="you">Your life</em> fits inside this number — twice, if you are lucky. From <em class="you">here</em> it looks complete.' },
+    isLifeBucket: true
+  },
+  { // 10^10
+    pow: 10,
+    space: { label: 'past Mercury',      caption: 'Ten million kilometers. Already too far to wave.' },
+    time:  { label: 'three centuries',   caption: 'The full reach of every name you still remember.' }
+  },
+  { // 10^11 — 1 AU
+    pow: 11,
+    space: { label: '1 AU',              caption: 'The Sun. Light covers this in eight minutes. The whole rhythm of every day, every harvest, every love song.' },
+    time:  { label: '3,000 years',       caption: 'Writing. Cities. The names we are still answering to.' }
+  },
+  { // 10^12 — outer solar system
+    pow: 12,
+    space: { label: 'past Jupiter',      caption: 'Where the ice begins.' },
+    time:  { label: '30,000 years',      caption: 'Cave paintings. The first faces we recognise as ours.' }
+  },
+  { // 10^13 — heliosphere
+    pow: 13,
+    space: { label: 'the heliosphere',   caption: 'The edge of the Sun\'s wind. Nothing of ours has flown further.' },
+    time:  { label: '300,000 years',     caption: '<em class="you">Sapiens</em>. Older than you knew. The first to look up and ask.' }
+  },
+  { // 10^14
+    pow: 14,
+    space: { label: 'where Voyager is',  caption: 'A bottle in the dark with our handwriting on it.' },
+    time:  { label: '3 million years',   caption: 'Lucy. The first hand that held a stone tool. <em class="you">Your</em> grandmother, nine hundred thousand grandmothers back.' }
+  },
+  { // 10^15
+    pow: 15,
+    space: { label: '1 light-month',     caption: 'Interstellar dark. Stars are still rare here.' },
+    time:  { label: '30 million years',  caption: 'Primates split from their cousins.' }
+  },
+  { // 10^16 — ~1 ly
+    pow: 16,
+    space: { label: 'Alpha Centauri',    caption: 'A neighbor. Four light-years. <em class="warm">Forever</em>, at any speed we have.' },
+    time:  { label: '300 million years', caption: 'The first vertebrate stepped onto land. You are made of its bones.' }
+  },
+  { // 10^17 — stellar neighborhood
+    pow: 17,
+    space: { label: 'stellar neighborhood', caption: 'Sixty Suns inside this circle. None of them know about <em class="you">you</em>.' },
+    time:  { label: '3 billion years',   caption: 'Life, the way we know it. Older than half the universe.' }
+  },
+  { // 10^18 — ~100 ly  •  universe age beat
+    pow: 18,
+    space: { label: '1,000 light-years', caption: 'A thousand-thousand stars. Most older than your Sun.' },
+    time:  { label: 'the beginning',     caption: '<em class="warm">13.8 billion years.</em> The whole age of the universe. There is no further back.', isFinal: true }
+  },
+  { // 10^19 — beyond time
+    pow: 19,
+    space: { label: 'galactic arm',      caption: 'Your spiral. Local. There is no <em class="cool">we</em> from out here.' },
+    time:  { label: 'beyond all time',   caption: 'Time has run out. <em class="cool">Space</em> keeps going.', beyond: true }
+  },
+  { // 10^20
+    pow: 20,
+    space: { label: 'galactic core',     caption: 'A black hole at the center, four million Suns wide. It has eaten before, and will eat again.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+  { // 10^21
+    pow: 21,
+    space: { label: 'the Milky Way',     caption: '<em class="cool">Your galaxy.</em> A hundred billion suns. You are made of one of them.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+  { // 10^22
+    pow: 22,
+    space: { label: 'the Local Group',   caption: 'Two more galaxies. Then nothing for a long, long time.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+  { // 10^23
+    pow: 23,
+    space: { label: 'Local Supercluster', caption: 'Where the word <em class="cool">local</em> loses its meaning.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+  { // 10^24
+    pow: 24,
+    space: { label: 'cosmic web',        caption: 'Strands of galaxies. The texture of everything visible.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+  { // 10^25
+    pow: 25,
+    space: { label: 'large-scale structure', caption: 'Bigger than any story can hold.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+  { // 10^26 — observable universe
+    pow: 26,
+    space: { label: 'the observable universe', caption: 'Everything that could ever have been seen. <em class="you">You</em> are inside this. <em class="you">You</em> always were. It does not know.' },
+    time:  { label: '—',                 caption: '', beyond: true }
+  },
+];
+
+// ============================================================
+// HERO — birth year + selfie
+// ============================================================
+
+const heroEl     = document.getElementById('hero');
+const birthInput = document.getElementById('birth-year');
+const photoBtn   = document.getElementById('photo-button');
+const photoInput = document.getElementById('photo-input');
+const photoPreview = document.getElementById('photo-preview');
+const photoLabel = document.getElementById('photo-button-label');
+const beginBtn   = document.getElementById('begin');
+const form       = document.getElementById('enter-form');
+
+let selfieDataURL = null;
+let birthYear     = null;
+
+function checkReady() {
+  beginBtn.disabled = !(selfieDataURL && Number(birthInput.value) >= 1900);
+}
+
+birthInput.addEventListener('input', checkReady);
+
+photoBtn.addEventListener('click', () => photoInput.click());
+
+photoInput.addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    selfieDataURL = r.result;
+    photoPreview.src = selfieDataURL;
+    photoPreview.classList.add('shown');
+    photoLabel.textContent = 'Change';
+    checkReady();
+  };
+  r.readAsDataURL(file);
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  birthYear = Number(birthInput.value);
+  if (!selfieDataURL || !birthYear) return;
+  startExperience();
+});
+
+// ============================================================
+// EXPERIENCE — render all rows
+// ============================================================
+
+const expEl = document.getElementById('experience');
+const counterEl = document.getElementById('counter');
+const counterNum = document.getElementById('counter-num');
+const progressEl = document.getElementById('progress');
+
+let selfieImg = null;
+
+function startExperience() {
+  // pre-load selfie
+  selfieImg = new Image();
+  selfieImg.src = selfieDataURL;
+  selfieImg.onload = () => {
+    buildRows();
+    heroEl.classList.add('gone');
+    expEl.classList.add('live');
+    document.documentElement.classList.add('live');
+    expEl.setAttribute('aria-hidden', 'false');
+    counterEl.classList.add('shown');
+    progressEl.classList.add('shown');
+    // smooth scroll to first row
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 50);
+  };
+}
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+
+function buildRows() {
+  const now = new Date().getFullYear();
+  const age = Math.max(0, now - birthYear);
+
+  ROWS.forEach((r, i) => {
+    const row = el('section', 'row');
+    row.dataset.pow = r.pow;
+    row.dataset.idx = i;
+
+    // ----- space column -----
+    const space = el('div', 'col space');
+    space.appendChild(el('span', 'tag', 'space'));
+    space.appendChild(el('span', 'power', `10<b>^${r.pow}</b> m`));
+    const sVisual = el('div', 'visual');
+    space.appendChild(sVisual);
+    space.appendChild(el('div', 'scale', `<b>${r.space.label}</b>`));
+    space.appendChild(el('div', 'caption', r.space.caption));
+
+    // ----- time column -----
+    const time = el('div', 'col time' + (r.time.beyond ? ' beyond' : ''));
+    time.appendChild(el('span', 'tag', 'time'));
+    time.appendChild(el('span', 'power', r.time.beyond ? '—' : `10<b>^${r.pow}</b> s`));
+    const tVisual = el('div', 'visual');
+    time.appendChild(tVisual);
+    time.appendChild(el('div', 'scale', `<b>${r.time.label}</b>`));
+    time.appendChild(el('div', 'caption', r.time.caption));
+
+    row.appendChild(space); row.appendChild(time);
+    expEl.appendChild(row);
+
+    // attach visuals
+    if (r.pow === 0) {
+      const img = el('img', 'selfie-hero');
+      img.src = selfieDataURL;
+      img.alt = 'you';
+      sVisual.appendChild(img);
+    } else {
+      const c = document.createElement('canvas');
+      sVisual.appendChild(c);
+      c.dataset.role = 'space';
+      c.dataset.pow = r.pow;
+    }
+
+    const tc = document.createElement('canvas');
+    tVisual.appendChild(tc);
+    tc.dataset.role = 'time';
+    tc.dataset.pow = r.pow;
+    tc.dataset.life = age;
+    if (r.isLifeBucket) tc.dataset.lifeBucket = '1';
+    if (r.time.isFinal) tc.dataset.finalTime = '1';
+  });
+
+  // outro
+  const outro = el('section', 'outro');
+  outro.appendChild(el('div', 'dot'));
+  outro.appendChild(el('h2', null, 'You came back from twenty-six powers out.<br>Nothing in the universe knows where you are.<br><em>Except you.</em>'));
+  outro.appendChild(el('p', null, 'After Charles & Ray Eames, <i>Powers of Ten</i> (1977),<br>and Eames Demetrios, <i>Powers of Time</i> (1998).'));
+  const restart = el('button', null, 'Begin again');
+  restart.addEventListener('click', () => location.reload());
+  outro.appendChild(restart);
+  expEl.appendChild(outro);
+
+  // build progress ticks
+  ROWS.forEach((_, i) => {
+    const t = el('span', 'tick');
+    progressEl.appendChild(t);
+  });
+
+  // initial paint of all canvases (light enough)
+  paintAllCanvases();
+
+  // scroll tracking
+  attachScrollTracking();
+
+  // debounced repaint on resize + orientation change
+  let repaintTO = null;
+  const schedRepaint = () => {
+    clearTimeout(repaintTO);
+    repaintTO = setTimeout(paintAllCanvases, 120);
+  };
+  window.addEventListener('resize', schedRepaint);
+  window.addEventListener('orientationchange', () => setTimeout(paintAllCanvases, 250));
+}
+
+// ============================================================
+// CANVAS RENDERING
+// ============================================================
+
+function setupCanvas(c) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = c.clientWidth, h = c.clientHeight;
+  c.width = w * dpr; c.height = h * dpr;
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function paintAllCanvases() {
+  document.querySelectorAll('#experience canvas').forEach(c => paintCanvas(c));
+}
+
+function paintCanvas(c) {
+  const role = c.dataset.role;
+  const pow = Number(c.dataset.pow);
+  if (role === 'space') drawSpace(c, pow);
+  else drawTime(c, pow, Number(c.dataset.life), c.dataset.lifeBucket === '1', c.dataset.finalTime === '1');
+}
+
+// ---------- SPACE drawings ----------
+function drawSpace(c, pow) {
+  const { ctx, w, h } = setupCanvas(c);
+  const cx = w/2, cy = h/2;
+  // soft FOV ring
+  const r = Math.min(w, h) * 0.42;
+  ctx.strokeStyle = 'rgba(136,186,255,0.18)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+
+  // "you" pinpoint — vanishes by row ~6
+  const youSize = Math.max(1, 12 * Math.pow(0.62, pow));
+  if (youSize > 0.5) {
+    ctx.fillStyle = '#fff4d6';
+    ctx.beginPath(); ctx.arc(cx, cy, youSize, 0, Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // per-power overlay
+  ctx.save();
+  if (pow >= 1 && pow <= 2) drawHabitat(ctx, cx, cy, r, pow);
+  else if (pow >= 3 && pow <= 4) drawCity(ctx, cx, cy, r, pow);
+  else if (pow === 5 || pow === 6) drawRegion(ctx, cx, cy, r, pow);
+  else if (pow === 7) drawEarth(ctx, cx, cy, r);
+  else if (pow === 8) drawEarthMoon(ctx, cx, cy, r);
+  else if (pow >= 9 && pow <= 11) drawInnerSolar(ctx, cx, cy, r, pow);
+  else if (pow === 12) drawOuterSolar(ctx, cx, cy, r);
+  else if (pow === 13) drawHeliosphere(ctx, cx, cy, r);
+  else if (pow >= 14 && pow <= 16) drawInterstellar(ctx, cx, cy, r, pow);
+  else if (pow === 17) drawStellarNbhd(ctx, cx, cy, r);
+  else if (pow === 18) drawStarField(ctx, cx, cy, r, 400);
+  else if (pow === 19) drawSpiralArm(ctx, cx, cy, r);
+  else if (pow === 20) drawGalacticCore(ctx, cx, cy, r);
+  else if (pow === 21) drawMilkyWay(ctx, cx, cy, r);
+  else if (pow === 22) drawLocalGroup(ctx, cx, cy, r);
+  else if (pow === 23) drawSupercluster(ctx, cx, cy, r);
+  else if (pow === 24) drawCosmicWeb(ctx, cx, cy, r);
+  else if (pow === 25) drawLargeStructure(ctx, cx, cy, r);
+  else if (pow === 26) drawObservableUniverse(ctx, cx, cy, r);
+  ctx.restore();
+
+  // label "you" tag near pinpoint while it's still visible
+  if (pow >= 1 && pow <= 5) {
+    ctx.font = '300 10px Inter, sans-serif';
+    ctx.fillStyle = '#5a5040';
+    ctx.fillText('you', cx + youSize + 6, cy + 3);
+  }
+}
+
+function drawHabitat(ctx, cx, cy, r, pow) {
+  // small concentric square (room or block) sized relative to FOV
+  const s = pow === 1 ? r * 0.5 : r * 0.2;
+  ctx.strokeStyle = 'rgba(180,195,230,0.22)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(cx - s, cy - s, s*2, s*2);
+  if (pow === 2) {
+    // surrounding block grid
+    ctx.strokeStyle = 'rgba(180,195,230,0.10)';
+    for (let i = -2; i <= 2; i++) {
+      for (let j = -2; j <= 2; j++) {
+        if (i === 0 && j === 0) continue;
+        const x = cx + i*s*1.6, y = cy + j*s*1.6;
+        ctx.strokeRect(x - s*.6, y - s*.6, s*1.2, s*1.2);
+      }
+    }
+  }
+}
+
+function drawCity(ctx, cx, cy, r, pow) {
+  // dotted grid + roads
+  const density = pow === 3 ? 70 : 140;
+  ctx.fillStyle = 'rgba(180,195,230,0.32)';
+  const rng = seedRand(1234 + pow);
+  for (let i = 0; i < density; i++) {
+    const a = rng() * Math.PI * 2;
+    const rr = Math.sqrt(rng()) * r * 0.92;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    ctx.fillRect(x, y, 1, 1);
+  }
+  // roads
+  ctx.strokeStyle = 'rgba(136,186,255,0.16)';
+  ctx.lineWidth = 1;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 4;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    ctx.lineTo(cx - Math.cos(a) * r, cy - Math.sin(a) * r);
+    ctx.stroke();
+  }
+}
+
+function drawRegion(ctx, cx, cy, r, pow) {
+  // coastline-ish wandering line
+  const rng = seedRand(900 + pow);
+  ctx.strokeStyle = 'rgba(136,186,255,0.40)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  const segs = 80;
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const a = t * Math.PI * 2;
+    const wob = 0.6 + 0.25 * Math.sin(a*3 + rng()*6) + 0.15 * Math.sin(a*7 + rng()*9);
+    const rr = r * wob;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.stroke();
+  // scattered settlement dots
+  ctx.fillStyle = 'rgba(255,244,214,0.28)';
+  for (let i = 0; i < (pow === 5 ? 30 : 80); i++) {
+    const a = rng() * Math.PI * 2;
+    const rr = Math.sqrt(rng()) * r * 0.7;
+    ctx.fillRect(cx + Math.cos(a)*rr, cy + Math.sin(a)*rr, 1, 1);
+  }
+}
+
+function drawEarth(ctx, cx, cy, r) {
+  const grd = ctx.createRadialGradient(cx - r*0.3, cy - r*0.3, r*0.1, cx, cy, r);
+  grd.addColorStop(0, '#a6c8ff');
+  grd.addColorStop(0.5, '#3b6aa8');
+  grd.addColorStop(1, '#0a1830');
+  ctx.fillStyle = grd;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+  // continents (rough abstract)
+  ctx.fillStyle = 'rgba(180,150,90,0.45)';
+  const blobs = [[-.3,-.2,.25,.18],[.15,-.15,.18,.14],[-.1,.2,.2,.12],[.25,.25,.12,.1]];
+  for (const [bx,by,bw,bh] of blobs) {
+    ctx.beginPath();
+    ctx.ellipse(cx + bx*r, cy + by*r, bw*r, bh*r, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+  // atmosphere
+  ctx.strokeStyle = 'rgba(170,200,255,0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, r*1.02, 0, Math.PI*2); ctx.stroke();
+}
+
+function drawEarthMoon(ctx, cx, cy, r) {
+  const earthR = r * 0.18;
+  const moonR = r * 0.06;
+  const sep = r * 0.78;
+  // Earth
+  ctx.fillStyle = '#3b6aa8';
+  ctx.beginPath(); ctx.arc(cx - sep/2, cy, earthR, 0, Math.PI*2); ctx.fill();
+  // Moon
+  ctx.fillStyle = '#9c948a';
+  ctx.beginPath(); ctx.arc(cx + sep/2, cy, moonR, 0, Math.PI*2); ctx.fill();
+  // orbit
+  ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+  ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx - sep/2, cy, sep, 0, Math.PI*2); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawInnerSolar(ctx, cx, cy, r, pow) {
+  // Sun on left or center, orbits expanding
+  const sunR = pow === 11 ? r * 0.07 : r * 0.04;
+  const grd = ctx.createRadialGradient(cx, cy, 1, cx, cy, sunR*3);
+  grd.addColorStop(0, '#ffe9b0'); grd.addColorStop(0.5, '#ff9b3a'); grd.addColorStop(1, 'rgba(255,80,30,0)');
+  ctx.fillStyle = grd;
+  ctx.beginPath(); ctx.arc(cx, cy, sunR*3, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#ffd97a';
+  ctx.beginPath(); ctx.arc(cx, cy, sunR, 0, Math.PI*2); ctx.fill();
+
+  // orbits — different planets visible at different powers
+  const orbits = [
+    { name:'M', r:0.18, color:'#a89b8c' },
+    { name:'V', r:0.32, color:'#d4b48c' },
+    { name:'E', r:0.46, color:'#7aa8e0' },
+    { name:'M', r:0.62, color:'#c47a5a' },
+  ];
+  ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < orbits.length; i++) {
+    const o = orbits[i];
+    // at pow 9 only show innermost; pow 10 show inner planets; pow 11 show all
+    const showCount = pow === 9 ? 1 : (pow === 10 ? 2 : 4);
+    if (i >= showCount) continue;
+    ctx.beginPath(); ctx.arc(cx, cy, r * o.r, 0, Math.PI*2); ctx.stroke();
+    const a = (i * 1.7 + 0.6);
+    ctx.fillStyle = o.color;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a)*r*o.r, cy + Math.sin(a)*r*o.r, 2, 0, Math.PI*2); ctx.fill();
+  }
+}
+
+function drawOuterSolar(ctx, cx, cy, r) {
+  // Sun tiny in center, planets and outer orbits
+  ctx.fillStyle = '#ffd97a';
+  ctx.beginPath(); ctx.arc(cx, cy, 2, 0, Math.PI*2); ctx.fill();
+  const orbits = [0.12, 0.20, 0.30, 0.42, 0.56, 0.72, 0.90];
+  const colors = ['#a89b8c','#d4b48c','#7aa8e0','#c47a5a','#d8b070','#e4d490','#7ed4d4'];
+  ctx.lineWidth = 1;
+  for (let i = 0; i < orbits.length; i++) {
+    ctx.strokeStyle = 'rgba(255,255,255,' + (i < 4 ? 0.06 : 0.12) + ')';
+    ctx.beginPath(); ctx.arc(cx, cy, r * orbits[i], 0, Math.PI*2); ctx.stroke();
+    if (i >= 4) {
+      const a = i * 1.9 + 1;
+      ctx.fillStyle = colors[i];
+      ctx.beginPath(); ctx.arc(cx + Math.cos(a)*r*orbits[i], cy + Math.sin(a)*r*orbits[i], 2.5, 0, Math.PI*2); ctx.fill();
+    }
+  }
+}
+
+function drawHeliosphere(ctx, cx, cy, r) {
+  // teardrop heliosphere
+  ctx.fillStyle = 'rgba(255,180,90,0.04)';
+  ctx.strokeStyle = 'rgba(255,200,140,0.30)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  const segs = 80;
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const a = t * Math.PI * 2;
+    const stretch = 1 + 0.35 * Math.cos(a);
+    const rr = r * 0.85 * stretch;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // sun
+  ctx.fillStyle = '#ffd97a';
+  ctx.beginPath(); ctx.arc(cx, cy, 2, 0, Math.PI*2); ctx.fill();
+}
+
+function drawInterstellar(ctx, cx, cy, r, pow) {
+  // sparse stars; at pow 16 add Alpha Centauri marker
+  drawStarField(ctx, cx, cy, r, pow === 14 ? 25 : (pow === 15 ? 60 : 120));
+  // central Sun
+  ctx.fillStyle = '#ffd97a';
+  ctx.beginPath(); ctx.arc(cx, cy, 2, 0, Math.PI*2); ctx.fill();
+  if (pow === 16) {
+    ctx.strokeStyle = 'rgba(255,200,140,0.4)';
+    ctx.beginPath(); ctx.arc(cx + r*0.5, cy - r*0.1, 6, 0, Math.PI*2); ctx.stroke();
+    ctx.font = '300 10px Inter, sans-serif';
+    ctx.fillStyle = '#a89c80';
+    ctx.fillText('α Cen', cx + r*0.5 + 10, cy - r*0.1 + 3);
+  }
+}
+
+function drawStellarNbhd(ctx, cx, cy, r) {
+  drawStarField(ctx, cx, cy, r, 80);
+  ctx.fillStyle = '#ffd97a';
+  ctx.beginPath(); ctx.arc(cx, cy, 2.5, 0, Math.PI*2); ctx.fill();
+}
+
+function drawStarField(ctx, cx, cy, r, n) {
+  const rng = seedRand(7000 + n);
+  for (let i = 0; i < n; i++) {
+    const a = rng() * Math.PI * 2;
+    const rr = Math.sqrt(rng()) * r * 0.95;
+    const sz = rng() < 0.05 ? 1.8 : (rng() < 0.3 ? 1.2 : 0.8);
+    const alpha = 0.5 + rng() * 0.5;
+    ctx.fillStyle = `rgba(${220+rng()*30|0},${220+rng()*30|0},${200+rng()*40|0},${alpha})`;
+    ctx.fillRect(cx + Math.cos(a)*rr - sz/2, cy + Math.sin(a)*rr - sz/2, sz, sz);
+  }
+}
+
+function drawSpiralArm(ctx, cx, cy, r) {
+  const rng = seedRand(2001);
+  // partial spiral
+  for (let i = 0; i < 600; i++) {
+    const t = rng();
+    const a = t * Math.PI * 1.5 + 0.4;
+    const rr = (t * t * 0.9 + 0.1) * r;
+    const jitter = (rng() - 0.5) * r * 0.1;
+    const x = cx + Math.cos(a) * rr + jitter;
+    const y = cy + Math.sin(a) * rr + jitter;
+    const c = 200 + rng()*55|0;
+    ctx.fillStyle = `rgba(${c},${c-20},${c},${0.3 + rng()*0.5})`;
+    ctx.fillRect(x, y, 1, 1);
+  }
+}
+
+function drawGalacticCore(ctx, cx, cy, r) {
+  // bright core with bar + black hole hint
+  const grd = ctx.createRadialGradient(cx, cy, 1, cx, cy, r*0.7);
+  grd.addColorStop(0, '#fff0c0');
+  grd.addColorStop(0.3, '#f0a060');
+  grd.addColorStop(0.7, '#3a1a1a');
+  grd.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = grd;
+  ctx.beginPath(); ctx.arc(cx, cy, r*0.8, 0, Math.PI*2); ctx.fill();
+  // dust lane
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  ctx.beginPath(); ctx.ellipse(cx, cy, r*0.6, 4, 0.3, 0, Math.PI*2); ctx.fill();
+  // black hole
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,180,80,0.6)';
+  ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI*2); ctx.stroke();
+}
+
+function drawMilkyWay(ctx, cx, cy, r) {
+  const rng = seedRand(4000);
+  const arms = 2;
+  for (let i = 0; i < 3500; i++) {
+    const t = rng();
+    const arm = Math.floor(rng() * arms);
+    const a = t * Math.PI * 2.6 + arm * Math.PI + 0.6;
+    const rr = t * r * 0.95;
+    const jitter = (rng() - 0.5) * r * 0.12 * (1 - t * 0.3);
+    const x = cx + Math.cos(a) * rr + jitter * Math.cos(a + Math.PI/2);
+    const y = cy + Math.sin(a) * rr + jitter * Math.sin(a + Math.PI/2);
+    const bright = t < 0.18 ? 1 : (0.3 + rng()*0.5);
+    ctx.fillStyle = `rgba(255,${230 - t*60|0},${190 - t*60|0},${bright})`;
+    ctx.fillRect(x, y, 1, 1);
+  }
+  // central glow
+  const grd = ctx.createRadialGradient(cx, cy, 1, cx, cy, r*0.18);
+  grd.addColorStop(0, 'rgba(255,240,200,0.7)');
+  grd.addColorStop(1, 'rgba(255,200,140,0)');
+  ctx.fillStyle = grd;
+  ctx.beginPath(); ctx.arc(cx, cy, r*0.18, 0, Math.PI*2); ctx.fill();
+
+  // "you are here" marker on one arm
+  const yx = cx + Math.cos(0.6 + Math.PI) * r * 0.55;
+  const yy = cy + Math.sin(0.6 + Math.PI) * r * 0.55;
+  ctx.strokeStyle = 'rgba(255,244,214,0.6)';
+  ctx.beginPath(); ctx.arc(yx, yy, 4, 0, Math.PI*2); ctx.stroke();
+  ctx.font = '300 10px Inter, sans-serif';
+  ctx.fillStyle = '#a89c80';
+  ctx.fillText('you', yx + 8, yy + 3);
+}
+
+function drawLocalGroup(ctx, cx, cy, r) {
+  // Milky Way + Andromeda + small satellites
+  const spots = [
+    { x:-.45, y:.05, r:.10, c:'#ffe6c0', label:'MW' },
+    { x:.40,  y:-.10, r:.13, c:'#e0d4ff', label:'M31' },
+    { x:.10,  y:.30, r:.04, c:'#ffe6c0' },
+    { x:-.25, y:-.30, r:.025, c:'#ffe6c0' },
+    { x:-.55, y:.30, r:.02, c:'#fff' },
+    { x:.65,  y:.10, r:.03, c:'#fff' },
+    { x:.20,  y:-.40, r:.03, c:'#fff' },
+  ];
+  for (const s of spots) {
+    const sx = cx + s.x * r;
+    const sy = cy + s.y * r;
+    const grd = ctx.createRadialGradient(sx, sy, 0, sx, sy, s.r * r);
+    grd.addColorStop(0, s.c);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(sx, sy, s.r * r, 0, Math.PI*2); ctx.fill();
+  }
+  // label MW
+  ctx.font = '300 9px Inter, sans-serif';
+  ctx.fillStyle = '#5a5040';
+  ctx.fillText('MW', cx - .45*r - 12, cy + .05*r - 12);
+  ctx.fillText('M31', cx + .40*r + 8, cy - .10*r - 12);
+}
+
+function drawSupercluster(ctx, cx, cy, r) {
+  const rng = seedRand(5500);
+  // filamentary cluster of small galaxy blobs
+  for (let i = 0; i < 60; i++) {
+    const a = rng() * Math.PI * 2;
+    const rr = Math.sqrt(rng()) * r * 0.95;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    const sz = 2 + rng() * 4;
+    const grd = ctx.createRadialGradient(x, y, 0, x, y, sz);
+    grd.addColorStop(0, `rgba(255,${220+rng()*30|0},200,${0.5 + rng()*0.4})`);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI*2); ctx.fill();
+  }
+}
+
+function drawCosmicWeb(ctx, cx, cy, r) {
+  const rng = seedRand(6000);
+  // network of nodes
+  const nodes = [];
+  for (let i = 0; i < 30; i++) {
+    nodes.push({
+      x: cx + (rng() - 0.5) * r * 1.8,
+      y: cy + (rng() - 0.5) * r * 1.8,
+    });
+  }
+  // filaments — connect nearest neighbors
+  ctx.strokeStyle = 'rgba(180,200,255,0.16)';
+  ctx.lineWidth = 0.8;
+  for (let i = 0; i < nodes.length; i++) {
+    let candidates = nodes.map((n, j) => ({ j, d: dist(n, nodes[i]) }))
+                          .filter(o => o.j !== i)
+                          .sort((a,b) => a.d - b.d)
+                          .slice(0, 2);
+    for (const c of candidates) {
+      ctx.beginPath();
+      ctx.moveTo(nodes[i].x, nodes[i].y);
+      ctx.lineTo(nodes[c.j].x, nodes[c.j].y);
+      ctx.stroke();
+    }
+  }
+  // node glows
+  for (const n of nodes) {
+    const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 6);
+    grd.addColorStop(0, 'rgba(255,230,200,0.8)');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(n.x, n.y, 6, 0, Math.PI*2); ctx.fill();
+  }
+}
+
+function drawLargeStructure(ctx, cx, cy, r) {
+  drawCosmicWeb(ctx, cx, cy, r);
+  // softer, denser
+  const rng = seedRand(6500);
+  for (let i = 0; i < 1200; i++) {
+    const a = rng() * Math.PI * 2;
+    const rr = Math.sqrt(rng()) * r;
+    ctx.fillStyle = `rgba(220,210,230,${0.05 + rng()*0.18})`;
+    ctx.fillRect(cx + Math.cos(a)*rr, cy + Math.sin(a)*rr, 1, 1);
+  }
+}
+
+function drawObservableUniverse(ctx, cx, cy, r) {
+  // full-frame faint sphere boundary with CMB-style speckle
+  const rng = seedRand(7777);
+  // fill with very subtle warm noise (CMB)
+  for (let i = 0; i < 4000; i++) {
+    const x = cx + (rng() - 0.5) * r * 2;
+    const y = cy + (rng() - 0.5) * r * 2;
+    const v = 200 + (rng() - 0.5) * 80;
+    ctx.fillStyle = `rgba(${v|0},${v*0.85|0},${v*0.7|0},0.06)`;
+    ctx.fillRect(x, y, 1, 1);
+  }
+  // sphere boundary
+  ctx.strokeStyle = 'rgba(255,220,180,0.4)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+  // you-pixel
+  ctx.fillStyle = '#fff4d6';
+  ctx.fillRect(cx, cy, 1, 1);
+  ctx.font = '300 9px Inter, sans-serif';
+  ctx.fillStyle = '#5a5040';
+  ctx.fillText('you', cx + 6, cy + 3);
+}
+
+// ---------- TIME drawings ----------
+function drawTime(c, pow, lifeYears, isLifeBucket, isFinal) {
+  const { ctx, w, h } = setupCanvas(c);
+  if (isFinal) { drawCosmicTimeline(ctx, w, h, lifeYears); return; }
+  if (pow === 0) { drawHeartbeat(ctx, w, h); return; }
+  if (pow >= 19) { drawTimeFadedOut(ctx, w, h); return; }
+
+  // generic timeline ribbon
+  const cy = h / 2;
+  const x0 = w * 0.08, x1 = w * 0.92, len = x1 - x0;
+
+  // ribbon
+  ctx.fillStyle = 'rgba(255,184,120,0.08)';
+  ctx.fillRect(x0, cy - 14, len, 28);
+  ctx.strokeStyle = 'rgba(255,184,120,0.30)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x0, cy - 14, len, 28);
+
+  // end caps
+  ctx.fillStyle = 'rgba(255,184,120,0.55)';
+  ctx.beginPath(); ctx.arc(x0, cy, 3, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x1, cy, 3, 0, Math.PI*2); ctx.fill();
+
+  // tick marks — represent the "ten units" inside this power
+  const ticks = pow <= 4 ? 10 : 0;
+  ctx.strokeStyle = 'rgba(255,184,120,0.25)';
+  for (let i = 1; i < ticks; i++) {
+    const tx = x0 + len * (i / ticks);
+    ctx.beginPath(); ctx.moveTo(tx, cy - 8); ctx.lineTo(tx, cy + 8); ctx.stroke();
+  }
+
+  // landmarks for larger powers
+  drawTimeLandmarks(ctx, pow, x0, x1, cy);
+
+  // "your life" highlight as a fraction of the bar
+  const totalSecAtPow = Math.pow(10, pow);
+  const lifeSec = lifeYears * SEC_PER_YEAR;
+  const frac = lifeSec / totalSecAtPow;
+
+  if (frac > 0.02 && frac <= 1.0) {
+    const lifeX = x0 + len * frac;
+    ctx.fillStyle = 'rgba(255,244,214,0.85)';
+    ctx.fillRect(x0, cy - 16, lifeX - x0, 32);
+    ctx.strokeStyle = '#fff4d6';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x0, cy - 16, lifeX - x0, 32);
+    ctx.font = '300 10px Inter, sans-serif';
+    ctx.fillStyle = '#fff4d6';
+    ctx.fillText(`your ${lifeYears} years`, x0, cy - 22);
+  } else if (frac > 1.0) {
+    ctx.fillStyle = 'rgba(255,244,214,0.85)';
+    ctx.fillRect(x0, cy - 16, len, 32);
+    ctx.font = '300 10px Inter, sans-serif';
+    ctx.fillStyle = '#fff4d6';
+    ctx.fillText('your life and then some', x0, cy - 22);
+  } else if (frac > 0) {
+    const lifeX = x0 + Math.max(1, len * frac);
+    ctx.fillStyle = '#fff4d6';
+    ctx.fillRect(x0, cy - 16, Math.max(1, lifeX - x0), 32);
+    if (isLifeBucket) {
+      ctx.font = '300 10px Inter, sans-serif';
+      ctx.fillStyle = '#fff4d6';
+      ctx.fillText(`your ${lifeYears} years`, x0 + 4, cy - 22);
+    }
+  }
+
+  // power label below
+  ctx.font = '300 9px Inter, sans-serif';
+  ctx.fillStyle = '#806350';
+  ctx.fillText(humanizeSeconds(totalSecAtPow), x1 - 80, cy + 30);
+}
+
+function drawTimeLandmarks(ctx, pow, x0, x1, cy) {
+  const len = x1 - x0;
+  const totalSec = Math.pow(10, pow);
+  // landmark = {labelShort, secondsAgo}
+  const marks = [];
+  if (pow === 11) marks.push(
+    { label:'writing', t: 5500 * SEC_PER_YEAR },
+    { label:'Buddha', t: 2500 * SEC_PER_YEAR }
+  );
+  if (pow === 12) marks.push(
+    { label:'agriculture', t: 12000 * SEC_PER_YEAR },
+    { label:'cave painting', t: 30000 * SEC_PER_YEAR }
+  );
+  if (pow === 13) marks.push(
+    { label:'sapiens', t: 300000 * SEC_PER_YEAR }
+  );
+  if (pow === 14) marks.push(
+    { label:'Lucy', t: 3.2e6 * SEC_PER_YEAR }
+  );
+  if (pow === 16) marks.push(
+    { label:'land vertebrates', t: 375e6 * SEC_PER_YEAR }
+  );
+  if (pow === 17) marks.push(
+    { label:'first life', t: 3.8e9 * SEC_PER_YEAR }
+  );
+  for (const m of marks) {
+    const f = Math.min(1, m.t / totalSec);
+    const mx = x0 + len * f;
+    ctx.strokeStyle = 'rgba(255,200,140,0.55)';
+    ctx.beginPath(); ctx.moveTo(mx, cy - 22); ctx.lineTo(mx, cy + 22); ctx.stroke();
+    ctx.font = '300 9px Inter, sans-serif';
+    ctx.fillStyle = '#a89c80';
+    ctx.fillText(m.label, mx + 4, cy + 28);
+  }
+}
+
+function drawHeartbeat(ctx, w, h) {
+  // EKG-like trace
+  const cy = h / 2;
+  ctx.strokeStyle = 'rgba(255,244,214,0.6)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  for (let x = 0; x <= w; x++) {
+    let y = cy;
+    const t = (x / w) * 4 - Math.floor((x / w) * 4);
+    if (t < 0.4) y = cy;
+    else if (t < 0.45) y = cy - 6;
+    else if (t < 0.5) y = cy + 12;
+    else if (t < 0.55) y = cy - 30;
+    else if (t < 0.6) y = cy + 6;
+    else if (t < 0.7) y = cy - 4;
+    else y = cy;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // pulsing dot
+  ctx.fillStyle = '#fff4d6';
+  ctx.beginPath(); ctx.arc(w/2, cy, 4, 0, Math.PI*2); ctx.fill();
+}
+
+function drawTimeFadedOut(ctx, w, h) {
+  ctx.strokeStyle = 'rgba(120,90,70,0.18)';
+  ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
+  ctx.beginPath(); ctx.moveTo(w*0.1, h/2); ctx.lineTo(w*0.9, h/2); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawCosmicTimeline(ctx, w, h, lifeYears) {
+  const cy = h/2, x0 = w*0.08, x1 = w*0.92, len = x1 - x0;
+  // gradient — big bang to now
+  const grd = ctx.createLinearGradient(x0, 0, x1, 0);
+  grd.addColorStop(0, '#ff7733');
+  grd.addColorStop(0.04, '#ff9c66');
+  grd.addColorStop(0.5, '#806050');
+  grd.addColorStop(1, '#fff4d6');
+  ctx.fillStyle = grd;
+  ctx.fillRect(x0, cy - 14, len, 28);
+
+  // landmarks across 13.8 Byr
+  const marks = [
+    { label:'Big Bang',  t: UNIVERSE_AGE_YEARS },
+    { label:'first stars', t: UNIVERSE_AGE_YEARS - 0.4e9 },
+    { label:'Milky Way', t: UNIVERSE_AGE_YEARS - 0.6e9 },
+    { label:'Sun forms', t: 4.6e9 },
+    { label:'life', t: 3.8e9 },
+    { label:'animals', t: 600e6 },
+    { label:'dinosaurs', t: 65e6 },
+    { label:'sapiens', t: 0.3e6 },
+    { label:'today', t: 0 }
+  ];
+  for (const m of marks) {
+    const f = 1 - m.t / UNIVERSE_AGE_YEARS;
+    const mx = x0 + len * f;
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.beginPath(); ctx.moveTo(mx, cy - 22); ctx.lineTo(mx, cy + 22); ctx.stroke();
+    ctx.font = '300 9px Inter, sans-serif';
+    ctx.fillStyle = '#cfc4a8';
+    ctx.save();
+    ctx.translate(mx + 3, cy - 24); ctx.rotate(-Math.PI/5);
+    ctx.fillText(m.label, 0, 0);
+    ctx.restore();
+  }
+
+  // your life — tiny invisible sliver at the right edge
+  const lifeFrac = (lifeYears / UNIVERSE_AGE_YEARS);
+  const lifeW = Math.max(0.5, len * lifeFrac);
+  ctx.fillStyle = '#fff4d6';
+  ctx.fillRect(x1 - lifeW, cy - 16, lifeW, 32);
+
+  // annotation
+  ctx.font = '300 10px Inter, sans-serif';
+  ctx.fillStyle = '#fff4d6';
+  ctx.fillText(`your life: ${(lifeFrac * 100).toExponential(2)}%`, x0, cy + 36);
+}
+
+// ---------- helpers ----------
+function seedRand(seed) {
+  let s = seed >>> 0;
+  return function() {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function humanizeSeconds(s) {
+  const y = s / SEC_PER_YEAR;
+  if (s < 60) return `${s.toFixed(0)} sec`;
+  if (s < 3600) return `${(s/60).toFixed(0)} min`;
+  if (s < 86400) return `${(s/3600).toFixed(1)} hr`;
+  if (s < 31557600) return `${(s/86400).toFixed(0)} days`;
+  if (y < 1000) return `${y.toFixed(0)} yr`;
+  if (y < 1e6) return `${(y/1000).toFixed(0)}K yr`;
+  if (y < 1e9) return `${(y/1e6).toFixed(0)}M yr`;
+  return `${(y/1e9).toFixed(1)}B yr`;
+}
+
+// ============================================================
+// SCROLL TRACKING
+// ============================================================
+function attachScrollTracking() {
+  const ticks = progressEl.querySelectorAll('.tick');
+  let raf = null;
+  function update() {
+    raf = null;
+    const sy = window.scrollY;
+    const vh = window.innerHeight;
+    const i = Math.min(ROWS.length - 1, Math.max(0, Math.round(sy / vh)));
+    counterNum.textContent = String(i + 1).padStart(2, '0');
+    ticks.forEach((t, j) => {
+      t.classList.remove('active', 'past');
+      if (j === i) t.classList.add('active');
+      else if (j < i) t.classList.add('past');
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+}
+</script>
+</body>
+</html>

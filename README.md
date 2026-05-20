@@ -6,4 +6,4 @@ A personal sequel to *Powers of Ten* (1977) and *Powers of Time* (1998): enter y
 Single-file HTML. No build step.
 
 ## Live
-TBD (Vercel)
+https://powers-of-you.vercel.app

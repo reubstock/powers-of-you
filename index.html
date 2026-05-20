@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Powers of You</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="After Charles, Ray, and Eames Demetrios. Zoom out from yourself, in space and in time, twenty-six powers of ten in each direction.">
+<meta name="description" content="After Charles and Ray Eames. Zoom out from yourself, twenty-six powers of ten, until you are inside the observable universe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -94,25 +94,6 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
   align-items: center; gap: 2.4vh;
   margin-top: 2vh;
 }
-.row-input {
-  display: flex; gap: 1.2ch; align-items: baseline;
-  border-bottom: 1px solid var(--rule);
-  padding: 0 6px 8px;
-  transition: border-color .2s ease;
-}
-.row-input:focus-within { border-color: var(--fg); }
-.row-input label {
-  color: var(--muted); font-size: 1rem;
-  font-family: var(--sans); font-weight: 300;
-}
-.row-input input[type=number] {
-  background: transparent; border: 0; color: var(--fg);
-  font-family: var(--serif); font-size: 1.6rem; font-weight: 400;
-  width: 7ch; outline: none; text-align: center;
-}
-.row-input input::placeholder { color: #3a3630; }
-.row-input input::-webkit-outer-spin-button,
-.row-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 #photo-button {
   background: transparent; color: var(--fg);
@@ -153,47 +134,49 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 #experience.live { display: block; }
 
 .row {
-  display: flex; height: 100vh; height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100vh; height: 100svh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   position: relative;
+  padding: 4vh 4vw;
   border-bottom: 1px solid #15131c;
-}
-
-.col {
-  flex: 1 1 50%; height: 100%;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  position: relative; padding: 4vh 3.5vw;
   overflow: hidden;
 }
-.col.space { border-right: 1px solid #15131c; }
-
-.tag {
-  position: absolute; top: 3vh; left: 3.5vw;
-  font-family: var(--sans); font-size: .72rem;
-  font-weight: 400; letter-spacing: .22em;
-  color: var(--muted); text-transform: uppercase;
-}
-.col.space .tag { color: #4a5e80; }
-.col.time .tag { color: #806350; }
 
 .power {
-  position: absolute; top: 3vh; right: 3.5vw;
-  font-family: var(--sans); font-size: .72rem;
-  font-weight: 300; letter-spacing: .14em;
-  color: #2e2a25;
+  font-family: var(--serif);
+  font-style: italic; font-weight: 300;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: -.025em; line-height: 1;
+  color: #fff4d6;
+  text-align: center;
+  margin-bottom: 2.2vh;
+  text-shadow: 0 0 30px rgba(255,244,214,.10);
 }
-.power b { font-weight: 500; color: #4a463e; }
+.power sup {
+  font-size: 0.58em; font-style: normal;
+  font-weight: 400; vertical-align: super;
+  color: #ffffff;
+  margin-left: 0.04em;
+}
+.power .unit {
+  font-style: normal; font-weight: 300;
+  color: #d4cfb8; margin-left: 0.18em;
+  font-size: 0.7em;
+}
 
 .visual {
-  width: 100%; flex: 1 1 auto;
+  width: 100%; max-width: 640px;
+  flex: 0 1 auto;
+  aspect-ratio: 1;
   display: flex; align-items: center; justify-content: center;
-  position: relative; min-height: 0;
+  position: relative;
 }
 .visual canvas { width: 100%; height: 100%; display: block; }
 .visual .selfie-hero {
-  width: min(80%, 360px); aspect-ratio: 1;
+  width: 100%; aspect-ratio: 1;
   border-radius: 50%; object-fit: cover;
   border: 1px solid #2e2a25;
   filter: contrast(.95) saturate(.9) brightness(.95);
@@ -201,34 +184,22 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 
 .scale {
   font-family: var(--serif); font-style: italic;
-  font-weight: 300; font-size: clamp(1.4rem, 2.4vw, 2.1rem);
-  letter-spacing: -.01em; line-height: 1.1;
-  margin-top: 2vh; text-align: center;
+  font-weight: 300; font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  letter-spacing: -.005em; line-height: 1.15;
+  margin-top: 2.2vh; text-align: center;
   color: #d4cfb8;
 }
-.col.space .scale b { color: var(--space); font-weight: 400; font-style: normal; }
-.col.time .scale b { color: var(--time); font-weight: 400; font-style: normal; }
 
 .caption {
   font-family: var(--serif); font-weight: 300;
   font-size: clamp(.95rem, 1.2vw, 1.15rem);
-  line-height: 1.55; max-width: 38ch; text-align: center;
-  color: var(--muted); margin-top: 1.4vh;
+  line-height: 1.55; max-width: 42ch; text-align: center;
+  color: var(--muted); margin-top: 1vh;
   font-style: italic;
 }
 .caption em.you { color: var(--you); font-style: normal; font-weight: 400; }
 .caption em.warm { color: var(--time); font-style: normal; font-weight: 400; }
 .caption em.cool { color: var(--space); font-style: normal; font-weight: 400; }
-
-/* row 0 layout: selfie hero left, single beat right */
-.row[data-pow="0"] .visual { padding: 2vh 0; }
-
-/* time beyond universe age — dim out */
-.col.time.beyond .visual { opacity: .15; }
-.col.time.beyond .scale { color: #3a3630; }
-.col.time.beyond .scale b { color: #5a4a3a; }
-.col.time.beyond .caption { color: #3a3630; }
-.col.time.beyond .tag { color: #2a221a; }
 
 /* progress bar */
 #progress {
@@ -297,47 +268,33 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
   #hero { gap: 1.6vh; padding: 4vh 5vw; }
   #hero h1 { font-size: clamp(2rem, 9vw, 3.4rem); }
   #hero p.tagline { font-size: .9rem; max-width: 32ch; line-height: 1.5; }
-  .row-input input[type=number] { font-size: 1.3rem; width: 6ch; }
-  .row-input label { font-size: .9rem; }
   #photo-button { padding: .5rem 1rem; font-size: .82rem; }
   #photo-preview { width: 44px; height: 44px; }
   #begin { padding: .65rem 1.6rem; font-size: .88rem; }
   #hero .hint { font-size: .72rem; }
 
-  /* rows stack: space on top, time below — each gets half the viewport */
-  .row { flex-direction: column; }
-  .col {
-    flex: 0 0 50%;
-    width: 100%; height: 50%;
-    padding: 2.2vh 5vw;
+  .row { padding: 4vh 5vw; }
+  .power {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+    margin-bottom: 1.6vh;
   }
-  .col.space { border-right: 0; border-bottom: 1px solid #1c1924; }
-
-  .tag { font-size: .58rem; top: 1.4vh; left: 5vw; letter-spacing: .2em; }
-  .power { font-size: .58rem; top: 1.4vh; right: 5vw; letter-spacing: .1em; }
-
-  .visual { padding-top: 2.2vh; }
-  .visual .selfie-hero { width: min(70%, 200px); }
-
+  .visual { max-width: 86vw; }
   .scale {
-    font-size: clamp(1rem, 4.4vw, 1.3rem);
-    margin-top: .8vh;
-    line-height: 1.15;
+    font-size: clamp(1.05rem, 4.4vw, 1.4rem);
+    margin-top: 1.6vh;
   }
   .caption {
-    font-size: .82rem;
+    font-size: .85rem;
     line-height: 1.45;
-    max-width: min(36ch, 92vw);
+    max-width: min(40ch, 92vw);
     margin-top: .8vh;
   }
 
-  /* progress bar gets compact */
   #progress { bottom: 1.6vh; gap: 2px; }
   #progress .tick { width: 1px; height: 6px; }
   #progress .tick.active { height: 10px; }
   #counter { top: 1.6vh; font-size: .6rem; letter-spacing: .14em; }
 
-  /* outro */
   .outro h2 { font-size: clamp(1.3rem, 5.4vw, 1.8rem); max-width: 24ch; }
   .outro p { font-size: .78rem; }
 }
@@ -345,23 +302,10 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 @media (max-width: 420px) {
   #hero h1 { font-size: 2.2rem; }
   #hero p.tagline { font-size: .82rem; max-width: 28ch; }
-  .col { padding: 1.8vh 4vw; }
-  .tag, .power { font-size: .54rem; }
-  .scale { font-size: 1rem; }
-  .caption { font-size: .76rem; max-width: 92vw; line-height: 1.4; }
-  /* drop the long captions a touch on tiny screens */
-  .caption br { display: none; }
-}
-
-/* landscape phone — keep side-by-side but shrink everything */
-@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
-  .row { flex-direction: row; }
-  .col { flex: 1 1 50%; height: 100%; padding: 2vh 3vw; }
-  .col.space { border-right: 1px solid #1c1924; border-bottom: 0; }
-  .scale { font-size: 1rem; margin-top: .6vh; }
-  .caption { font-size: .76rem; line-height: 1.35; max-width: 38ch; margin-top: .6vh; }
-  .tag, .power { font-size: .56rem; top: 1.2vh; }
-  #hero h1 { font-size: 2.4rem; }
+  .row { padding: 3vh 4vw; }
+  .power { font-size: 2.6rem; }
+  .scale { font-size: 1.05rem; }
+  .caption { font-size: .78rem; max-width: 92vw; line-height: 1.45; }
 }
 </style>
 </head>
@@ -372,16 +316,11 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 <section id="hero">
   <h1>Powers of <em>You</em></h1>
   <p class="tagline">
-    After Charles Eames, Ray Eames, and Eames Demetrios.<br>
-    Zoom out from yourself, in space and in time, twenty-six powers of ten in each direction.
+    After Charles and Ray Eames.<br>
+    Zoom out from yourself, twenty-six powers of ten, until you are inside the observable universe.
   </p>
 
   <form id="enter-form" autocomplete="off">
-    <div class="row-input">
-      <label for="birth-year">You were born in</label>
-      <input type="number" id="birth-year" placeholder="1990" min="1900" max="2026" required>
-    </div>
-
     <button type="button" id="photo-button">
       <span id="photo-button-label">Add your face</span>
       <img id="photo-preview" alt="">
@@ -403,160 +342,45 @@ html.live { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 <script>
 // ============================================================
 // POWERS OF YOU
-// after Charles Eames, Ray Eames, and Eames Demetrios.
-// A two-column zoom-out: space on the left, time on the right.
+// after Charles and Ray Eames, Powers of Ten (1977).
+// A vertical zoom-out from your face to the observable universe.
 // ============================================================
 
-const SEC_PER_YEAR = 31557600; // Julian year
-const UNIVERSE_AGE_YEARS = 13.8e9;
-const UNIVERSE_AGE_SEC = UNIVERSE_AGE_YEARS * SEC_PER_YEAR; // ~4.35e17
-
-// Row content: each row is one power of ten in space (m) and time (s).
 const ROWS = [
-  { // 10^0
-    pow: 0,
-    space: { label: '1 meter',           caption: '<em class="you">You.</em> Skin and silence. The width of an arm thrown across a sleeping body.' },
-    time:  { label: 'one second',        caption: '<em class="warm">This.</em> A heartbeat. The width of <em class="you">now</em>.' }
-  },
-  { // 10^1
-    pow: 1,
-    space: { label: '10 meters',         caption: 'Your room. The first edges of you. Every conversation you remember began somewhere in here.' },
-    time:  { label: '10 seconds',        caption: 'Long enough for a thought to fall. Long enough to look up and see someone watching.' }
-  },
-  { // 10^2
-    pow: 2,
-    space: { label: '100 meters',        caption: 'Your block. A hundred lives within shouting distance. Most of them you will never know.' },
-    time:  { label: '100 seconds',       caption: 'Almost two minutes. Long enough to forget what you came in here for.' }
-  },
-  { // 10^3
-    pow: 3,
-    space: { label: '1 kilometer',       caption: 'Walking distance. The shape of an afternoon. Where most lives end up staying.' },
-    time:  { label: '1,000 seconds',     caption: 'Seventeen minutes. Long enough to argue. Long enough to forgive.' }
-  },
-  { // 10^4
-    pow: 4,
-    space: { label: '10 kilometers',     caption: 'Your city. You will know less than a thousandth of it. You will love three or four of its corners.' },
-    time:  { label: '10,000 seconds',    caption: 'Three hours. A film. A long bath. A wedding.' }
-  },
-  { // 10^5
-    pow: 5,
-    space: { label: '100 kilometers',    caption: 'A region. Where the light goes when you say <em class="you">home</em>.' },
-    time:  { label: '100,000 seconds',   caption: 'About a day. By tomorrow this will already be a story.' }
-  },
-  { // 10^6
-    pow: 6,
-    space: { label: '1,000 kilometers',  caption: 'A country. The first stories you were told happened somewhere in here.' },
-    time:  { label: '1 million seconds', caption: 'Eleven days. Long enough to fall in love. Long enough to fall out.' }
-  },
-  { // 10^7 — Earth
-    pow: 7,
-    space: { label: 'Earth',             caption: 'The whole planet. From here <em class="you">you</em> are too small to find. It has never noticed you. It does not have to.' },
-    time:  { label: '10 million seconds', caption: 'Four months. One season. You have a finite, countable number of these left.' }
-  },
-  { // 10^8 — to the Moon
-    pow: 8,
-    space: { label: 'out to the Moon',   caption: 'Three hundred and eighty thousand kilometers. We have only ever sent twelve people this far.' },
-    time:  { label: '100 million seconds', caption: 'Three years. The length of a great love. Of a war. Of a child becoming a person who can lie to you.' }
-  },
-  { // 10^9 — Sun side
-    pow: 9,
-    space: { label: 'Sun-side',          caption: 'A million kilometers. The first turn outward.' },
-    time:  { label: 'a generation',      caption: '≈32 years. <em class="you">Your life</em> fits inside this number — twice, if you are lucky. From <em class="you">here</em> it looks complete.' },
-    isLifeBucket: true
-  },
-  { // 10^10
-    pow: 10,
-    space: { label: 'past Mercury',      caption: 'Ten million kilometers. Already too far to wave.' },
-    time:  { label: 'three centuries',   caption: 'The full reach of every name you still remember.' }
-  },
-  { // 10^11 — 1 AU
-    pow: 11,
-    space: { label: '1 AU',              caption: 'The Sun. Light covers this in eight minutes. The whole rhythm of every day, every harvest, every love song.' },
-    time:  { label: '3,000 years',       caption: 'Writing. Cities. The names we are still answering to.' }
-  },
-  { // 10^12 — outer solar system
-    pow: 12,
-    space: { label: 'past Jupiter',      caption: 'Where the ice begins.' },
-    time:  { label: '30,000 years',      caption: 'Cave paintings. The first faces we recognise as ours.' }
-  },
-  { // 10^13 — heliosphere
-    pow: 13,
-    space: { label: 'the heliosphere',   caption: 'The edge of the Sun\'s wind. Nothing of ours has flown further.' },
-    time:  { label: '300,000 years',     caption: '<em class="you">Sapiens</em>. Older than you knew. The first to look up and ask.' }
-  },
-  { // 10^14
-    pow: 14,
-    space: { label: 'where Voyager is',  caption: 'A bottle in the dark with our handwriting on it.' },
-    time:  { label: '3 million years',   caption: 'Lucy. The first hand that held a stone tool. <em class="you">Your</em> grandmother, nine hundred thousand grandmothers back.' }
-  },
-  { // 10^15
-    pow: 15,
-    space: { label: '1 light-month',     caption: 'Interstellar dark. Stars are still rare here.' },
-    time:  { label: '30 million years',  caption: 'Primates split from their cousins.' }
-  },
-  { // 10^16 — ~1 ly
-    pow: 16,
-    space: { label: 'Alpha Centauri',    caption: 'A neighbor. Four light-years. <em class="warm">Forever</em>, at any speed we have.' },
-    time:  { label: '300 million years', caption: 'The first vertebrate stepped onto land. You are made of its bones.' }
-  },
-  { // 10^17 — stellar neighborhood
-    pow: 17,
-    space: { label: 'stellar neighborhood', caption: 'Sixty Suns inside this circle. None of them know about <em class="you">you</em>.' },
-    time:  { label: '3 billion years',   caption: 'Life, the way we know it. Older than half the universe.' }
-  },
-  { // 10^18 — ~100 ly  •  universe age beat
-    pow: 18,
-    space: { label: '1,000 light-years', caption: 'A thousand-thousand stars. Most older than your Sun.' },
-    time:  { label: 'the beginning',     caption: '<em class="warm">13.8 billion years.</em> The whole age of the universe. There is no further back.', isFinal: true }
-  },
-  { // 10^19 — beyond time
-    pow: 19,
-    space: { label: 'galactic arm',      caption: 'Your spiral. Local. There is no <em class="cool">we</em> from out here.' },
-    time:  { label: 'beyond all time',   caption: 'Time has run out. <em class="cool">Space</em> keeps going.', beyond: true }
-  },
-  { // 10^20
-    pow: 20,
-    space: { label: 'galactic core',     caption: 'A black hole at the center, four million Suns wide. It has eaten before, and will eat again.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
-  { // 10^21
-    pow: 21,
-    space: { label: 'the Milky Way',     caption: '<em class="cool">Your galaxy.</em> A hundred billion suns. You are made of one of them.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
-  { // 10^22
-    pow: 22,
-    space: { label: 'the Local Group',   caption: 'Two more galaxies. Then nothing for a long, long time.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
-  { // 10^23
-    pow: 23,
-    space: { label: 'Local Supercluster', caption: 'Where the word <em class="cool">local</em> loses its meaning.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
-  { // 10^24
-    pow: 24,
-    space: { label: 'cosmic web',        caption: 'Strands of galaxies. The texture of everything visible.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
-  { // 10^25
-    pow: 25,
-    space: { label: 'large-scale structure', caption: 'Bigger than any story can hold.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
-  { // 10^26 — observable universe
-    pow: 26,
-    space: { label: 'the observable universe', caption: 'Everything that could ever have been seen. <em class="you">You</em> are inside this. <em class="you">You</em> always were. It does not know.' },
-    time:  { label: '—',                 caption: '', beyond: true }
-  },
+  { pow: 0,  label: '1 meter',                caption: '<em class="you">You.</em> Skin and silence. The width of an arm thrown across a sleeping body.' },
+  { pow: 1,  label: '10 meters',              caption: 'Your room. The first edges of you. Every conversation you remember began somewhere in here.' },
+  { pow: 2,  label: '100 meters',             caption: 'Your block. A hundred lives within shouting distance. Most of them you will never know.' },
+  { pow: 3,  label: '1 kilometer',            caption: 'Walking distance. The shape of an afternoon. Where most lives end up staying.' },
+  { pow: 4,  label: '10 kilometers',          caption: 'Your city. You will know less than a thousandth of it. You will love three or four of its corners.' },
+  { pow: 5,  label: '100 kilometers',         caption: 'A region. Where the light goes when you say <em class="you">home</em>.' },
+  { pow: 6,  label: '1,000 kilometers',       caption: 'A country. The first stories you were told happened somewhere in here.' },
+  { pow: 7,  label: 'Earth',                  caption: 'The whole planet. From here <em class="you">you</em> are too small to find. It has never noticed you. It does not have to.' },
+  { pow: 8,  label: 'out to the Moon',        caption: 'Three hundred and eighty thousand kilometers. We have only ever sent twelve people this far.' },
+  { pow: 9,  label: 'Sun-side',               caption: 'A million kilometers. The first turn outward.' },
+  { pow: 10, label: 'past Mercury',           caption: 'Ten million kilometers. Already too far to wave.' },
+  { pow: 11, label: '1 AU',                   caption: 'The Sun. Light covers this in eight minutes. The whole rhythm of every day, every harvest, every love song.' },
+  { pow: 12, label: 'past Jupiter',           caption: 'Where the ice begins.' },
+  { pow: 13, label: 'the heliosphere',        caption: 'The edge of the Sun\'s wind. Nothing of ours has flown further.' },
+  { pow: 14, label: 'where Voyager is',       caption: 'A bottle in the dark with our handwriting on it.' },
+  { pow: 15, label: '1 light-month',          caption: 'Interstellar dark. Stars are still rare here.' },
+  { pow: 16, label: 'Alpha Centauri',         caption: 'A neighbor. Four light-years. <em class="cool">Forever</em>, at any speed we have.' },
+  { pow: 17, label: 'stellar neighborhood',   caption: 'Sixty Suns inside this circle. None of them know about <em class="you">you</em>.' },
+  { pow: 18, label: '1,000 light-years',      caption: 'A thousand-thousand stars. Most older than your Sun.' },
+  { pow: 19, label: 'galactic arm',           caption: 'Your spiral. Local. There is no <em class="cool">we</em> from out here.' },
+  { pow: 20, label: 'galactic core',          caption: 'A black hole at the center, four million Suns wide. It has eaten before, and will eat again.' },
+  { pow: 21, label: 'the Milky Way',          caption: '<em class="cool">Your galaxy.</em> A hundred billion suns. You are made of one of them.' },
+  { pow: 22, label: 'the Local Group',        caption: 'Two more galaxies. Then nothing for a long, long time.' },
+  { pow: 23, label: 'Local Supercluster',     caption: 'Where the word <em class="cool">local</em> loses its meaning.' },
+  { pow: 24, label: 'cosmic web',             caption: 'Strands of galaxies. The texture of everything visible.' },
+  { pow: 25, label: 'large-scale structure',  caption: 'Bigger than any story can hold.' },
+  { pow: 26, label: 'the observable universe', caption: 'Everything that could ever have been seen. <em class="you">You</em> are inside this. <em class="you">You</em> always were. It does not know.' },
 ];
 
 // ============================================================
-// HERO — birth year + selfie
+// HERO — selfie upload only
 // ============================================================
 
 const heroEl     = document.getElementById('hero');
-const birthInput = document.getElementById('birth-year');
 const photoBtn   = document.getElementById('photo-button');
 const photoInput = document.getElementById('photo-input');
 const photoPreview = document.getElementById('photo-preview');
@@ -565,13 +389,10 @@ const beginBtn   = document.getElementById('begin');
 const form       = document.getElementById('enter-form');
 
 let selfieDataURL = null;
-let birthYear     = null;
 
 function checkReady() {
-  beginBtn.disabled = !(selfieDataURL && Number(birthInput.value) >= 1900);
+  beginBtn.disabled = !selfieDataURL;
 }
-
-birthInput.addEventListener('input', checkReady);
 
 photoBtn.addEventListener('click', () => photoInput.click());
 
@@ -591,8 +412,7 @@ photoInput.addEventListener('change', e => {
 
 form.addEventListener('submit', e => {
   e.preventDefault();
-  birthYear = Number(birthInput.value);
-  if (!selfieDataURL || !birthYear) return;
+  if (!selfieDataURL) return;
   startExperience();
 });
 
@@ -632,62 +452,42 @@ function el(tag, cls, html) {
 }
 
 function buildRows() {
-  const now = new Date().getFullYear();
-  const age = Math.max(0, now - birthYear);
-
   ROWS.forEach((r, i) => {
     const row = el('section', 'row');
     row.dataset.pow = r.pow;
     row.dataset.idx = i;
 
-    // ----- space column -----
-    const space = el('div', 'col space');
-    space.appendChild(el('span', 'tag', 'space'));
-    space.appendChild(el('span', 'power', `10<b>^${r.pow}</b> m`));
-    const sVisual = el('div', 'visual');
-    space.appendChild(sVisual);
-    space.appendChild(el('div', 'scale', `<b>${r.space.label}</b>`));
-    space.appendChild(el('div', 'caption', r.space.caption));
+    // big bright power label
+    row.appendChild(el('div', 'power', `10<sup>${r.pow}</sup><span class="unit">m</span>`));
 
-    // ----- time column -----
-    const time = el('div', 'col time' + (r.time.beyond ? ' beyond' : ''));
-    time.appendChild(el('span', 'tag', 'time'));
-    time.appendChild(el('span', 'power', r.time.beyond ? '—' : `10<b>^${r.pow}</b> s`));
-    const tVisual = el('div', 'visual');
-    time.appendChild(tVisual);
-    time.appendChild(el('div', 'scale', `<b>${r.time.label}</b>`));
-    time.appendChild(el('div', 'caption', r.time.caption));
+    // visual
+    const vis = el('div', 'visual');
+    row.appendChild(vis);
 
-    row.appendChild(space); row.appendChild(time);
+    // scale + caption
+    row.appendChild(el('div', 'scale', r.label));
+    row.appendChild(el('div', 'caption', r.caption));
+
     expEl.appendChild(row);
 
-    // attach visuals
     if (r.pow === 0) {
       const img = el('img', 'selfie-hero');
       img.src = selfieDataURL;
       img.alt = 'you';
-      sVisual.appendChild(img);
+      vis.appendChild(img);
     } else {
       const c = document.createElement('canvas');
-      sVisual.appendChild(c);
+      vis.appendChild(c);
       c.dataset.role = 'space';
       c.dataset.pow = r.pow;
     }
-
-    const tc = document.createElement('canvas');
-    tVisual.appendChild(tc);
-    tc.dataset.role = 'time';
-    tc.dataset.pow = r.pow;
-    tc.dataset.life = age;
-    if (r.isLifeBucket) tc.dataset.lifeBucket = '1';
-    if (r.time.isFinal) tc.dataset.finalTime = '1';
   });
 
   // outro
   const outro = el('section', 'outro');
   outro.appendChild(el('div', 'dot'));
   outro.appendChild(el('h2', null, 'You came back from twenty-six powers out.<br>Nothing in the universe knows where you are.<br><em>Except you.</em>'));
-  outro.appendChild(el('p', null, 'After Charles & Ray Eames, <i>Powers of Ten</i> (1977),<br>and Eames Demetrios, <i>Powers of Time</i> (1998).'));
+  outro.appendChild(el('p', null, 'After Charles &amp; Ray Eames, <i>Powers of Ten</i> (1977).'));
   const restart = el('button', null, 'Begin again');
   restart.addEventListener('click', () => location.reload());
   outro.appendChild(restart);
@@ -733,10 +533,7 @@ function paintAllCanvases() {
 }
 
 function paintCanvas(c) {
-  const role = c.dataset.role;
-  const pow = Number(c.dataset.pow);
-  if (role === 'space') drawSpace(c, pow);
-  else drawTime(c, pow, Number(c.dataset.life), c.dataset.lifeBucket === '1', c.dataset.finalTime === '1');
+  drawSpace(c, Number(c.dataset.pow));
 }
 
 // ---------- SPACE drawings ----------
@@ -1180,193 +977,6 @@ function drawObservableUniverse(ctx, cx, cy, r) {
   ctx.fillText('you', cx + 6, cy + 3);
 }
 
-// ---------- TIME drawings ----------
-function drawTime(c, pow, lifeYears, isLifeBucket, isFinal) {
-  const { ctx, w, h } = setupCanvas(c);
-  if (isFinal) { drawCosmicTimeline(ctx, w, h, lifeYears); return; }
-  if (pow === 0) { drawHeartbeat(ctx, w, h); return; }
-  if (pow >= 19) { drawTimeFadedOut(ctx, w, h); return; }
-
-  // generic timeline ribbon
-  const cy = h / 2;
-  const x0 = w * 0.08, x1 = w * 0.92, len = x1 - x0;
-
-  // ribbon
-  ctx.fillStyle = 'rgba(255,184,120,0.08)';
-  ctx.fillRect(x0, cy - 14, len, 28);
-  ctx.strokeStyle = 'rgba(255,184,120,0.30)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x0, cy - 14, len, 28);
-
-  // end caps
-  ctx.fillStyle = 'rgba(255,184,120,0.55)';
-  ctx.beginPath(); ctx.arc(x0, cy, 3, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x1, cy, 3, 0, Math.PI*2); ctx.fill();
-
-  // tick marks — represent the "ten units" inside this power
-  const ticks = pow <= 4 ? 10 : 0;
-  ctx.strokeStyle = 'rgba(255,184,120,0.25)';
-  for (let i = 1; i < ticks; i++) {
-    const tx = x0 + len * (i / ticks);
-    ctx.beginPath(); ctx.moveTo(tx, cy - 8); ctx.lineTo(tx, cy + 8); ctx.stroke();
-  }
-
-  // landmarks for larger powers
-  drawTimeLandmarks(ctx, pow, x0, x1, cy);
-
-  // "your life" highlight as a fraction of the bar
-  const totalSecAtPow = Math.pow(10, pow);
-  const lifeSec = lifeYears * SEC_PER_YEAR;
-  const frac = lifeSec / totalSecAtPow;
-
-  if (frac > 0.02 && frac <= 1.0) {
-    const lifeX = x0 + len * frac;
-    ctx.fillStyle = 'rgba(255,244,214,0.85)';
-    ctx.fillRect(x0, cy - 16, lifeX - x0, 32);
-    ctx.strokeStyle = '#fff4d6';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x0, cy - 16, lifeX - x0, 32);
-    ctx.font = '300 10px Inter, sans-serif';
-    ctx.fillStyle = '#fff4d6';
-    ctx.fillText(`your ${lifeYears} years`, x0, cy - 22);
-  } else if (frac > 1.0) {
-    ctx.fillStyle = 'rgba(255,244,214,0.85)';
-    ctx.fillRect(x0, cy - 16, len, 32);
-    ctx.font = '300 10px Inter, sans-serif';
-    ctx.fillStyle = '#fff4d6';
-    ctx.fillText('your life and then some', x0, cy - 22);
-  } else if (frac > 0) {
-    const lifeX = x0 + Math.max(1, len * frac);
-    ctx.fillStyle = '#fff4d6';
-    ctx.fillRect(x0, cy - 16, Math.max(1, lifeX - x0), 32);
-    if (isLifeBucket) {
-      ctx.font = '300 10px Inter, sans-serif';
-      ctx.fillStyle = '#fff4d6';
-      ctx.fillText(`your ${lifeYears} years`, x0 + 4, cy - 22);
-    }
-  }
-
-  // power label below
-  ctx.font = '300 9px Inter, sans-serif';
-  ctx.fillStyle = '#806350';
-  ctx.fillText(humanizeSeconds(totalSecAtPow), x1 - 80, cy + 30);
-}
-
-function drawTimeLandmarks(ctx, pow, x0, x1, cy) {
-  const len = x1 - x0;
-  const totalSec = Math.pow(10, pow);
-  // landmark = {labelShort, secondsAgo}
-  const marks = [];
-  if (pow === 11) marks.push(
-    { label:'writing', t: 5500 * SEC_PER_YEAR },
-    { label:'Buddha', t: 2500 * SEC_PER_YEAR }
-  );
-  if (pow === 12) marks.push(
-    { label:'agriculture', t: 12000 * SEC_PER_YEAR },
-    { label:'cave painting', t: 30000 * SEC_PER_YEAR }
-  );
-  if (pow === 13) marks.push(
-    { label:'sapiens', t: 300000 * SEC_PER_YEAR }
-  );
-  if (pow === 14) marks.push(
-    { label:'Lucy', t: 3.2e6 * SEC_PER_YEAR }
-  );
-  if (pow === 16) marks.push(
-    { label:'land vertebrates', t: 375e6 * SEC_PER_YEAR }
-  );
-  if (pow === 17) marks.push(
-    { label:'first life', t: 3.8e9 * SEC_PER_YEAR }
-  );
-  for (const m of marks) {
-    const f = Math.min(1, m.t / totalSec);
-    const mx = x0 + len * f;
-    ctx.strokeStyle = 'rgba(255,200,140,0.55)';
-    ctx.beginPath(); ctx.moveTo(mx, cy - 22); ctx.lineTo(mx, cy + 22); ctx.stroke();
-    ctx.font = '300 9px Inter, sans-serif';
-    ctx.fillStyle = '#a89c80';
-    ctx.fillText(m.label, mx + 4, cy + 28);
-  }
-}
-
-function drawHeartbeat(ctx, w, h) {
-  // EKG-like trace
-  const cy = h / 2;
-  ctx.strokeStyle = 'rgba(255,244,214,0.6)';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  for (let x = 0; x <= w; x++) {
-    let y = cy;
-    const t = (x / w) * 4 - Math.floor((x / w) * 4);
-    if (t < 0.4) y = cy;
-    else if (t < 0.45) y = cy - 6;
-    else if (t < 0.5) y = cy + 12;
-    else if (t < 0.55) y = cy - 30;
-    else if (t < 0.6) y = cy + 6;
-    else if (t < 0.7) y = cy - 4;
-    else y = cy;
-    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-  // pulsing dot
-  ctx.fillStyle = '#fff4d6';
-  ctx.beginPath(); ctx.arc(w/2, cy, 4, 0, Math.PI*2); ctx.fill();
-}
-
-function drawTimeFadedOut(ctx, w, h) {
-  ctx.strokeStyle = 'rgba(120,90,70,0.18)';
-  ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
-  ctx.beginPath(); ctx.moveTo(w*0.1, h/2); ctx.lineTo(w*0.9, h/2); ctx.stroke();
-  ctx.setLineDash([]);
-}
-
-function drawCosmicTimeline(ctx, w, h, lifeYears) {
-  const cy = h/2, x0 = w*0.08, x1 = w*0.92, len = x1 - x0;
-  // gradient — big bang to now
-  const grd = ctx.createLinearGradient(x0, 0, x1, 0);
-  grd.addColorStop(0, '#ff7733');
-  grd.addColorStop(0.04, '#ff9c66');
-  grd.addColorStop(0.5, '#806050');
-  grd.addColorStop(1, '#fff4d6');
-  ctx.fillStyle = grd;
-  ctx.fillRect(x0, cy - 14, len, 28);
-
-  // landmarks across 13.8 Byr
-  const marks = [
-    { label:'Big Bang',  t: UNIVERSE_AGE_YEARS },
-    { label:'first stars', t: UNIVERSE_AGE_YEARS - 0.4e9 },
-    { label:'Milky Way', t: UNIVERSE_AGE_YEARS - 0.6e9 },
-    { label:'Sun forms', t: 4.6e9 },
-    { label:'life', t: 3.8e9 },
-    { label:'animals', t: 600e6 },
-    { label:'dinosaurs', t: 65e6 },
-    { label:'sapiens', t: 0.3e6 },
-    { label:'today', t: 0 }
-  ];
-  for (const m of marks) {
-    const f = 1 - m.t / UNIVERSE_AGE_YEARS;
-    const mx = x0 + len * f;
-    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-    ctx.beginPath(); ctx.moveTo(mx, cy - 22); ctx.lineTo(mx, cy + 22); ctx.stroke();
-    ctx.font = '300 9px Inter, sans-serif';
-    ctx.fillStyle = '#cfc4a8';
-    ctx.save();
-    ctx.translate(mx + 3, cy - 24); ctx.rotate(-Math.PI/5);
-    ctx.fillText(m.label, 0, 0);
-    ctx.restore();
-  }
-
-  // your life — tiny invisible sliver at the right edge
-  const lifeFrac = (lifeYears / UNIVERSE_AGE_YEARS);
-  const lifeW = Math.max(0.5, len * lifeFrac);
-  ctx.fillStyle = '#fff4d6';
-  ctx.fillRect(x1 - lifeW, cy - 16, lifeW, 32);
-
-  // annotation
-  ctx.font = '300 10px Inter, sans-serif';
-  ctx.fillStyle = '#fff4d6';
-  ctx.fillText(`your life: ${(lifeFrac * 100).toExponential(2)}%`, x0, cy + 36);
-}
-
 // ---------- helpers ----------
 function seedRand(seed) {
   let s = seed >>> 0;
@@ -1376,17 +986,6 @@ function seedRand(seed) {
   };
 }
 function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-function humanizeSeconds(s) {
-  const y = s / SEC_PER_YEAR;
-  if (s < 60) return `${s.toFixed(0)} sec`;
-  if (s < 3600) return `${(s/60).toFixed(0)} min`;
-  if (s < 86400) return `${(s/3600).toFixed(1)} hr`;
-  if (s < 31557600) return `${(s/86400).toFixed(0)} days`;
-  if (y < 1000) return `${y.toFixed(0)} yr`;
-  if (y < 1e6) return `${(y/1000).toFixed(0)}K yr`;
-  if (y < 1e9) return `${(y/1e6).toFixed(0)}M yr`;
-  return `${(y/1e9).toFixed(1)}B yr`;
-}
 
 // ============================================================
 // SCROLL TRACKING
